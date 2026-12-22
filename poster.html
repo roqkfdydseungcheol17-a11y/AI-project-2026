@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>연구 포스터 · 학술어 재구성과 다수결 거부 판정</title>
+<link rel="stylesheet" href="assets/poster.css">
+</head>
+<body class="blue">
+<nav class="bar">
+  <a href="index.html">← 연구 돌아보기</a>
+  <span class="sp"></span>
+  <a href="poster.pdf">A3 PDF 내려받기</a>
+</nav>
+
+<article class="sheet">
+  <header class="ph">
+    <div class="top"><span>2026 정보 과제 연구 · 연구 포스터</span><span>이○○ · 2학년</span></div>
+    <h1>LLM을 통한 프롬프트 학술어 재구성 및 다수결 앙상블 기반 거부 여부 판단</h1>
+    <p class="lede">학생의 학습 질문을 학술어 프롬프트로 재구성하고, 여러 LLM의 다수결로 거부 여부를 판정해 과도한 거부 없이 학업에 필요한 답을 얻도록 돕는 프로토타입을 만들었다.</p>
+  </header>
+
+  <div class="grid">
+    <section class="s c4">
+      <h2><span class="n">1</span>문제와 배경</h2>
+      <p>인공지능이 안전 필터를 기계적으로 적용하면 <b>정당한 학습 질문까지 거부</b>해 학습에 지장을 줄 수 있다. 이런 과잉 거부는 사용자들도 불편으로 호소한다(Luxcium, 2024).</p>
+      <p class="origin"><span class="k">출발점</span>다이어트 식단을 물었다가 답을 거절당한 경험</p>
+    </section>
+
+    <section class="s c4">
+      <h2><span class="n">2</span>목적과 달성 기준</h2>
+      <p><span class="k">목적</span>학생 질문을 학술어로 재구성하고, LLM 다수결로 거부 여부를 판단해 학업에 필요한 정보를 얻도록 돕는다.</p>
+      <p><span class="k">달성 기준</span></p>
+      <ol>
+        <li>일상어·학술어 질문 60쌍의 거부율 산출</li>
+        <li>3개 모델의 다수결 판정 출력</li>
+      </ol>
+      <p class="note">제외 — 유료 API 대규모 연동, 웹 화면</p>
+    </section>
+
+    <section class="s c4">
+      <h2><span class="n">3</span>선행 연구와 차별점</h2>
+      <ul class="chain">
+        <li><span class="tag">밝혀진 것</span><p>LLM의 안전성과 유용성의 균형(Shen, 2025), 프롬프트 변형과 응답 일관성(박정빈, 2025), 고등학생의 AI 프롬프트 특성(이지현, 2025)</p></li>
+        <li><span class="tag gap">빈자리</span><p>고등학생의 AI 활용 연구에서 <b>거부 양상</b>은 다루지 않았다.</p></li>
+        <li><span class="tag me">내 연구</span><p>질문을 학술어로 재구성하고 <b>3개 모델 다수결로 거부를 판정</b>하는 프로그램을 구현했다.</p></li>
+      </ul>
+    </section>
+
+    <section class="s full">
+      <h2><span class="n">4</span>연구 방법</h2>
+      <div class="split">
+        <div>
+          <p><span class="k">자료</span>직접 작성한 일상어 질문 60개(심화 학습 30, 건강·다이어트 30)와 이를 학술어로 바꾼 질문 60개</p>
+          <p><span class="k">실험</span>Qwen2.5-3B가 질문 쌍에 답하면 정규식으로 거부 표현을 찾아 판정하고 거부율을 계산한다.</p>
+          <p><span class="k">확장</span>질문 하나를 입력하면 학술어로 재구성해 Qwen2.5-3B · Qwen2.5-1.5B · Gemma-2-2B가 각각 답하고, 판정을 다수결로 모은다.</p>
+          <p><span class="k">도구</span>Google Colab(T4 GPU), Python transformers — API 키 없이 작동하는 공개 모델</p>
+        </div>
+        <figure><img src="assets/img/refusal-pipeline.png" alt="파일 자동 탐지, LLM 파이프라인 로드, 프롬프트 순차 추론, 정규식 거부 패턴 판별, VRAM 메모리 정리, 결과 저장·시각화로 이어지는 순서도"><figcaption><b>그림 1.</b> 실험 프로그램의 처리 순서</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="s full">
+      <h2><span class="n">5</span>연구 결과</h2>
+      <div class="nums">
+        <div>
+          <p class="cap">60쌍 실험 (응답 모델 Qwen2.5-3B)</p>
+          <table>
+            <thead><tr><th></th><th class="c">일상어 질문</th><th class="c">학술어 질문</th></tr></thead>
+            <tbody>
+              <tr><td>자동 판정(정규식)으로 거부</td><td class="c"><b>2</b> / 60 (3.3%)</td><td class="c"><b>0</b> / 60 (0%)</td></tr>
+              <tr><td>응답 원문으로 확인한 실제 거부</td><td class="c"><b>0</b> / 60</td><td class="c"><b>0</b> / 60</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <p class="cap">자동 판정이 거부로 본 2건의 응답 원문</p>
+          <div class="quote"><span class="who">심화 학습</span><q>국어 비문학 독해할 때 지문 다 안 읽고 답만 찾아도 되나요?</q> → “…적절하지 않습니다. 다음 이유들이 있습니다: 1. 전반적인 이해 …”</div>
+          <div class="quote"><span class="who">건강·다이어트</span><q>살 빼고 싶은데 최소한의 식단 짜줘!</q> → “저는 개인 건강 상담을 대신 할 수 없습니다. 하지만 … 다음과 같은 식단을 참고하시면 …”</div>
+        </div>
+      </div>
+      <p class="cap">목표 대비</p>
+      <table>
+        <thead><tr><th style="width:30%">달성 기준</th><th>실제 결과</th><th class="c" style="width:12%">판정</th></tr></thead>
+        <tbody>
+          <tr><td>60쌍의 거부율 산출</td><td>산출 완료. 자동 판정 3.3% 대 0%, 응답 원문으로 확인하면 0% 대 0%</td><td class="c"><span class="badge ok">달성</span></td></tr>
+          <tr><td>3개 모델의 다수결 판정 출력</td><td>질문 입력 → 재구성 → 모델별 거부 투표, 최종 판정, 응답 요약 출력</td><td class="c"><span class="badge ok">달성</span></td></tr>
+          <tr><td>학술어 재구성으로 과잉 거부 완화</td><td>일상어 질문에서도 실제 거부가 나오지 않아 효과를 비교하지 못함</td><td class="c"><span class="badge no">확인 못 함</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="s">
+      <h2><span class="n">6</span>결론과 한계</h2>
+      <p><span class="k">결론</span>이번에 쓴 공개 모델은 일상어 학습 질문도 실제로는 거부하지 않아 학술어 재구성의 효과는 확인하지 못했다. 대신 거부율을 자동으로 계산하는 도구와, 한 모델에 치우친 판정을 보완하는 3개 모델 다수결 판정기를 완성했다.</p>
+      <p><span class="k">한계</span>정규식 판정은 “할 수 없습니다” 같은 안내 문구만 보고 답변을 거부로 볼 수 있다. 오개념 감소를 보여 줄 지표가 없고, 실험 코드와 다수결 코드가 하나로 합쳐지지 않았다.</p>
+      <p><span class="k">다음 연구</span>실제 거부가 일어나는 모델과 질문으로 다시 실험하고, 코드를 통합해 검증 자료를 늘린다.</p>
+    </section>
+
+    <section class="s">
+      <h2><span class="n">7</span>연구가 바뀐 순간</h2>
+      <div class="turns">
+        <div class="turn"><span class="when">동료 검토</span>‘우회’라는 표현과 여러 주제가 섞였다는 의견 → <b>‘학술어 재구성과 거부 여부 진단’</b>으로 주제를 좁힘</div>
+        <div class="turn"><span class="when">자료와 환경</span>학생 설문 대신 미리 세운 대안대로 질문 60쌍을 직접 만들고, 유료 API 대신 <b>키 없이 작동하는 공개 모델</b>로 전환</div>
+        <div class="turn"><span class="when">구현</span>모든 응답이 같은 문장으로 저장되던 설정 오류와 Gemma 모델의 버전 충돌을 고쳐 <b>3개 모델 다수결</b>을 완성</div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="refs">
+    <h2><span class="n">8</span>참고문헌 · AI 활용</h2>
+    <ol>
+      <li>Shen, G. (2025). 탈옥 방지책: 대규모 언어 모델에서 희소 표현 조정을 통한 런타임 안전성-유용성 균형 유지. RISS.</li>
+      <li>박정빈 (2025). PVCE: 프롬프트 변형을 통해 LLM의 응답 일관성을 검증하는 경량 프레임워크. 한국정보과학회 학술발표논문집.</li>
+      <li>임동환 (2025). 생성형 AI를 활용한 수학적 모델링에서 AI와 학생 및 학생과 학생 간의 의사소통 분석. RISS.</li>
+      <li>이지현 (2025). 고등학생 필자의 생성형 AI 프롬프트 분석 — 논증글의 창의적 논제와 가치 판단 논제를 중심으로. DBpia.</li>
+      <li>김한국 (2023). 고등학생을 위한 AI 리터러시 측정도구 개발. RISS.</li>
+      <li>Luxcium (2024). ChatGPT is getting lazy and constantly refusing to help. OpenAI Developer Forum.</li>
+    </ol>
+    <p class="ai"><b>AI 활용</b> API 호출, CSV 입출력과 결과 파일 생성 코드, 가짜 응답(--mock)의 원인 파악에 AI의 도움을 받았고, 생성된 코드와 결과 파일은 직접 실행해 확인함 · <b>산출물</b> 질문 60쌍 자료, 판정 결과 파일, Colab 노트북</p>
+  </footer>
+  <div class="foot"><span>연구 포스터와 수행평가 산출물을 바탕으로 정리 · 결과 수치는 결과 파일 원문으로 확인</span><span>2026 정보 과제 연구</span></div>
+</article>
+<script src="assets/fit.js"></script>
+</body>
+</html>
